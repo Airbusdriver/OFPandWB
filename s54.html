@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0a2540"><link rel="apple-touch-icon" href="icon-192.png">
+<title>KE FOM S5.4 Load Sheet 해설</title>
+<meta name="claude:search" content="대한항공 FOM Supplement S5.4 Load Sheet 샘플(EDP Load Sheet, ACARS Load Sheet)을 번호별로 해설하는 인터랙티브 페이지. 샘플의 번호를 누르면 항목 이름, 의미, FOM 본문 정의가 옆에 뜨고, 탭과 블록 필터, 검색으로 찾아볼 수 있다. 어두운 남색 바탕에 고정폭 Load Sheet 원문이 놓인 중량·균형 해설서.">
+
+<style>
+:root{color-scheme:light dark;--bg:#0a2540;--pane:#0e2e50;--ink:#f3f8ff;--mute:#a9c3dd;--sky:#8fd3ff;--pink:#ff5c8a;--line:#1f4a73}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header .home{margin:0 0 6px;font-size:14px}header .home a{color:var(--sky);text-decoration:none}
+</style></head><body>
+<style>
+header{max-width:1400px;margin:0 auto;padding:20px 16px 8px}
+h1{font-weight:300;font-size:clamp(28px,4.5vw,44px);line-height:1.05;margin:0 0 6px}
+header p{margin:0;color:var(--mute);font-size:15px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar>div{max-width:1400px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;flex:none}
+.tab{min-height:44px;padding:8px 14px;border:0;background:transparent;cursor:pointer;font-weight:600}
+.tab[aria-selected=true]{background:var(--sky);color:#0a2540}
+#q{flex:1 1 200px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--pane);font-size:16px}
+#q:focus,button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.chips{display:flex;gap:6px;overflow-x:auto;flex:1 1 100%;padding-bottom:4px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.chip{flex:none;min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--sky);color:#0a2540;border-color:var(--sky);font-weight:600}
+</style>
+<header><h1>S5.4 Load Sheet 해설</h1><p>EDP Load Sheet(kg)와 ACARS Load Sheet(LBS) 샘플의 번호를 누르면 해설과 FOM 정의가 뜹니다. 「정의」 표시 항목은 FOM 본문 정의 포함 · KE FOM Rev.40 S5-36~S5-42</p></header>
+<div class="bar"><div><div class="tabs" role="tablist"><button class="tab" role="tab" data-f="E" aria-selected="true">EDP Load Sheet</button><button class="tab" role="tab" data-f="A" aria-selected="false">ACARS Load Sheet</button></div><input id="q" type="search" placeholder="번호 또는 항목 검색 (예: 12, DOI, UNDER LOAD)" autocomplete="off"><div class="chips" id="chips"></div></div></div>
+<style>
+main{max-width:1400px;margin:0 auto;padding:12px 16px 40px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.ofp{position:relative;background:#061a30;border:1px solid var(--line);border-radius:14px;overflow:auto;max-height:78vh}
+@media(max-width:900px){.ofp{max-height:55vh}}
+.ofp[hidden]{display:none}
+pre{margin:0;padding:14px;font:12.5px/1.6 "JetBrains Mono",ui-monospace,Menlo,monospace;color:#d8e6f5;white-space:pre}
+.mk{display:inline-block;min-width:24px;padding:0 4px;margin:0 1px;border:0;border-radius:6px;background:var(--sky);color:#0a2540;font:600 11.5px/1.5 "JetBrains Mono",monospace;cursor:pointer}
+.mk.on{background:var(--pink);color:#fff;box-shadow:0 0 0 3px rgba(255,92,138,.35)}
+.mk.dim{opacity:.25}
+aside{display:flex;flex-direction:column;gap:12px}
+@media(min-width:901px){aside{position:sticky;top:120px;max-height:calc(100vh - 136px)}#det{overflow:auto;max-height:62vh;flex:none}}
+.card{background:var(--pane);border:1px solid var(--line);border-radius:14px;padding:16px}
+#det .no{font:600 14px "JetBrains Mono",monospace;color:var(--pink)}
+#det h2{margin:4px 0 6px;font-size:24px;line-height:1.15;font-weight:600}
+#det .v{font:13.5px/1.5 "JetBrains Mono",monospace;color:var(--sky);overflow-wrap:anywhere;margin:0 0 10px}
+#det .m{margin:0;font-size:16px;white-space:pre-line}
+#det .lab{margin:12px 0 4px;font-size:12.5px;font-weight:600;color:var(--sky)}
+.df{margin:6px 0 0;padding:10px 12px;border-radius:10px;background:#0a2540;border:1px solid var(--line)}
+.dt{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:4px}
+.dt b{font-size:14px;color:#ffd1dd}.dt span{font-size:12.5px;color:var(--mute)}
+.df p{margin:0;font-size:15px;white-space:pre-line}
+.nd{margin:10px 0 0;font-size:13px;color:var(--mute)}
+#det .bk{margin-top:10px;font-size:13px;color:var(--mute)}
+.nav{display:flex;gap:8px;margin-top:12px}
+.nav button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer}
+.x{display:none;float:right;min-width:44px;min-height:44px;margin:-10px -8px 0 0;border:0;background:transparent;font-size:22px;cursor:pointer;color:var(--mute)}
+#list{position:relative;overflow:auto;padding:0}
+#list h3{margin:0;padding:12px 16px 4px;font-size:14px;color:var(--sky);font-weight:600;position:sticky;top:0;background:var(--pane)}
+.row{display:grid;grid-template-columns:3em minmax(0,1fr);gap:8px;width:100%;text-align:left;padding:8px 16px;border:0;border-top:1px solid var(--line);background:transparent;cursor:pointer;min-height:44px}
+.row b{font:600 13px "JetBrains Mono",monospace;color:var(--sky)}
+.row span{font-size:14.5px}
+.row small{display:block;color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row.on{background:rgba(255,92,138,.14)}.row.on b{color:var(--pink)}
+.tg{margin-left:6px;padding:0 6px;border-radius:6px;background:rgba(255,92,138,.2);color:#ffd1dd;font-style:normal;font-size:11.5px;vertical-align:1px}
+@media(max-width:900px){#det.sheet{position:fixed;left:8px;right:8px;bottom:8px;z-index:10;max-height:48vh;overflow:auto;box-shadow:0 -8px 30px rgba(0,0,0,.45);border-color:var(--sky)}#det.sheet .x{display:block}body.has-sheet main{padding-bottom:50vh}}
+footer{max-width:1400px;margin:0 auto;padding:0 16px 32px;color:var(--mute);font-size:13px}
+</style>
+<main>
+<div>
+<div class="ofp" id="oE"><pre> <button class="mk" data-k="E1" aria-label="1번 해설">1</button> LOAD SHEET                        CHECKED                    APPROVED/TIME                <button class="mk" data-k="E2" aria-label="2번 해설">2</button> EDNO
+     ALL WEIGHT IN KILO                                                                           01
+ <button class="mk" data-k="E3" aria-label="3번 해설">3</button>                        <button class="mk" data-k="E4" aria-label="4번 해설">4</button>                                  <button class="mk" data-k="E5" aria-label="5번 해설">5</button>
+ FROM/TO     FLIGHT         A/C REG              VERSION         CREW     DHC     TTL        DATE       TIME
+ PUS GMP KE1124/27AUG       HL8273               FOC12Y147       2/4      2/0     4/4        27AUG19    1931
+ <button class="mk" data-k="E6" aria-label="6번 해설">6</button>                                             WIEGHT                                             DISTRIBUTION
+ LOAD IN COMPARTMENT                               434                                            1/94 2/340 3/0
+                                                                                                             4/0
+ <button class="mk" data-k="E7" aria-label="7번 해설">7</button> PASSENGER/CABIN BAG                         10728            M077 F065 C06 INF00 TTL 148
+                                                                  PAX F0 C06 Y142 INF00 TTL 148 POB 156
+                                                                  SOC F0 C0 Y0 BLKD F0 C0 Y0
+
+ <button class="mk" data-k="E8" aria-label="8번 해설">8</button> TOTAL TRAFFIC LOAD                      11162
+ <button class="mk" data-k="E9" aria-label="9번 해설">9</button> DRY OPERATING WEIGHT                    44821
+ <button class="mk" data-k="E10" aria-label="10번 해설">10</button> ZERO FUEL WEIGHT ACTUAL      ACTUAL    55983        MAX      64092                 ADJ
+ <button class="mk" data-k="E11" aria-label="11번 해설">11</button> TAKEOFF FUEL                           5808
+ <button class="mk" data-k="E12" aria-label="12번 해설">12</button> TAKEOFF WEIGHT ACTUAL        ACTUAL    61791        MAX      81646      L          ADJ       69401
+ <button class="mk" data-k="E13" aria-label="13번 해설">13</button> TRIP FUEL                              1905
+ <button class="mk" data-k="E14" aria-label="14번 해설">14</button> LANDING WEIGHT ACTUAL        ACTUAL    59885        MAX      67721                 ADJ
+ <button class="mk" data-k="E15" aria-label="15번 해설">15</button>                                                      *
+        BALANCE AND SEATING CONDITION                      *     <button class="mk" data-k="E17" aria-label="17번 해설">17</button> LASTMINUTE CHANGES
+        BI                44.8       DOI          42.7     *     DEST       SPEC         CL/CPT#-WEIGHT
+        DLI               38.7       LIZFW        51.3     *
+        LITOW             54.8       MACZFW       22.6     *
+        MACTOW            23.7                             *
+ <button class="mk" data-k="E16" aria-label="16번 해설">16</button> A8.. B73..C69                                        *
+        STAB TO                                            *
+ <button class="mk" data-k="E18" aria-label="18번 해설">18</button> UNDER LOAD BEFORE LMC                       7610     *     LMC        TOTAL
+ <button class="mk" data-k="E19" aria-label="19번 해설">19</button> LOAD MESSAGE AND CAPTAINS INFORMATION BEFORE LMC
+ <button class="mk" data-k="E20" aria-label="20번 해설">20</button> TAXI FUEL 180       TAXI WGT 61971        MAX 81873
+ <button class="mk" data-k="E21" aria-label="21번 해설">21</button> -GMP .77/65/6/0. T434. 1/94. 2/340. 3/0. 4/0
+      *PAX/0/6/142.. <button class="mk" data-k="E22" aria-label="22번 해설">22</button> PAD/0/0/0. <button class="mk" data-k="E23" aria-label="23번 해설">23</button> DHC/0/2/0. <button class="mk" data-k="E24" aria-label="24번 해설">24</button> XCR/0/0/0
+ <button class="mk" data-k="E25" aria-label="25번 해설">25</button> SI
+      BW 44094 BI 44.8
+ <button class="mk" data-k="E26" aria-label="26번 해설">26</button> ********** PL TEXT ADDITION **********
+ CHKD BY
+ WING TANK FUEL        5808
+ FIN/TAIL TANK FUEL       0
+ AUTHORIZED WEIGHTS USED PASSENGERS CREW AND BAGGAGE
+ PILOT CERTIFICATE I AM SATISFIED THE LOAD IS OF PERMISSIBLE
+ WEIGHT SAFELY DISTRIBUTED AND SECURED FOR FLIGHT.
+ SIGNED                CAPT                DATE               TIME
+
+ LOAD ARE DISTRIBUTED AS PER CURRENT
+
+    TRAFFIC INSTRUCTIONS
+    LOAD SHEET OFFICER
+    <button class="mk" data-k="E27" aria-label="27번 해설">27</button>                                                    ACTUAL PAY LOAD                            24286 LBS
+          SOW              98812 LBS
+          ZFW             123420 LBS         TOW   136224 LBS       LAW         132022 LBS
+          TOF              12804 LBS         TIF     4200 LBS
+          UNDER LOAD BEFORE LMC                     16777 LBS
+    <button class="mk" data-k="E28" aria-label="28번 해설">28</button> GMP       FRE     75          POS          0       BAG           38/       359      TRA           0</pre></div>
+<div class="ofp" id="oA" hidden><pre> <button class="mk" data-k="A1" aria-label="1번 해설">1</button> WNB
+ <button class="mk" data-k="A2" aria-label="2번 해설">2</button> AN HL7566
+ <button class="mk" data-k="A3" aria-label="3번 해설">3</button> – REV01                       <button class="mk" data-k="A4" aria-label="4번 해설">4</button> KE1615            <button class="mk" data-k="A5" aria-label="5번 해설">5</button> 0819Z              <button class="mk" data-k="A6" aria-label="6번 해설">6</button> GMP/USN
+ <button class="mk" data-k="A7" aria-label="7번 해설">7</button> ALL WEIGHT IN LBS (HL7566)
+ <button class="mk" data-k="A8" aria-label="8번 해설">8</button> CREW 2/4                      <button class="mk" data-k="A9" aria-label="9번 해설">9</button> DHC 0/3           <button class="mk" data-k="A10" aria-label="10번 해설">10</button> TTL 2/7           <button class="mk" data-k="A11" aria-label="11번 해설">11</button> CGO 597
+ <button class="mk" data-k="A12" aria-label="12번 해설">12</button> PAX F0 C06 Y82 INF02 TTL90                         <button class="mk" data-k="A13" aria-label="13번 해설">13</button> POB 99
+ <button class="mk" data-k="A14" aria-label="14번 해설">14</button> BW 88642                     <button class="mk" data-k="A15" aria-label="15번 해설">15</button> BI 40.9
+ <button class="mk" data-k="A16" aria-label="16번 해설">16</button> SOW 90183                    <button class="mk" data-k="A17" aria-label="17번 해설">17</button> DOI 39.2
+ <button class="mk" data-k="A18" aria-label="18번 해설">18</button> ZFW 103779                   <button class="mk" data-k="A19" aria-label="19번 해설">19</button> TOW 12282        <button class="mk" data-k="A20" aria-label="20번 해설">20</button> LAW 117483
+ <button class="mk" data-k="A21" aria-label="21번 해설">21</button> TOF 18503                    <button class="mk" data-k="A22" aria-label="22번 해설">22</button> TIF 4799
+ <button class="mk" data-k="A23" aria-label="23번 해설">23</button> MACFZW 15.5                  <button class="mk" data-k="A24" aria-label="24번 해설">24</button> MACTOW 19.6
+ <button class="mk" data-k="A25" aria-label="25번 해설">25</button> WING FUEL 18503              <button class="mk" data-k="A26" aria-label="26번 해설">26</button> TAIL FUEL 0
+ <button class="mk" data-k="A27" aria-label="27번 해설">27</button> TTL FUEL 18900               <button class="mk" data-k="A28" aria-label="28번 해설">28</button> TAXI FUEL 397
+ <button class="mk" data-k="A29" aria-label="29번 해설">29</button> ACTUAL PAYLOAD 13595
+ <button class="mk" data-k="A30" aria-label="30번 해설">30</button> INFO CHKED BY</pre></div>
+</div>
+<aside>
+<div class="card" id="det" aria-live="polite"><div class="no">번호를 고르세요</div><h2>Load Sheet 해설</h2><p class="m">샘플의 파란 번호나 아래 목록을 누르면 항목 이름, 샘플 값, 해설, FOM 정의가 여기 표시됩니다. 위 탭으로 EDP와 ACARS 양식을 바꿉니다.</p></div>
+<div class="card" id="list"></div>
+</aside>
+</main>
+<footer>원문 해설과 샘플이 다른 곳: EDP (9) 해설 제목 '186437' ↔ 샘플 44821 · EDP (14) 61791 − 1905 = 59886 ↔ 샘플 59885 · EDP (27) ACTUAL PAY LOAD 24286 ↔ ZFW − SOW = 24608 · ACARS (19) 샘플 TOW '12282' ↔ 해설 122282 · ACARS (23) 샘플 'MACFZW' ↔ 해설 MACZFW · ACARS (29) ZFW − SOW = 13596 ↔ 샘플 13595 · EDP (16) Zone 합계 150명 ↔ PAX 148명(원문 설명 없음). FOM에 별도 정의가 없는 항목은 정의를 표시하지 않음.</footer>
+<script>
+{
+const B=[{"f": "E", "t": "Header — 발행·편명·승무원 (1)–(5)", "n": "", "r": [{"k": "E1", "n": 1, "l": "LOAD SHEET / ALL WEIGHT IN KILO", "v": "ALL WEIGHT IN KILO", "m": "Load Sheet는 Manual에 의한 Weight and Balance와 같은 기능을 가지고 있으며, 표시되는 모든 중량은 (27)항을 제외하고 Kilogram으로 표시됨.", "d": [["FOM 5.11.1 일반", "5-50", "회사의 모든 비행은 Weight and Balance 담당자가 해당 비행에 대하여 Weight and Balance Data 를 작성해야 하며 Weight and Balance Data 는 항공기가 출발하기 전에 운항승무원에게 문서 (전자문서 포함) 또는 ACARS 등 가용한 통신수단을 활용하여 제공되어야 한다.\nNote: Weight and Balance Data 는 Computer 로 계산되는 DCS (Departure Control System) Load Sheet, ACARS Load Sheet Form 혹은 수작업으로 계산하는 Weight and Balance Manifest 를 말한다."]]}, {"k": "E2", "n": 2, "l": "EDNO (Editional Number)", "v": "01", "m": "처음으로 발행된 Load Sheet. 수정 사항이 있어 다시 발행되면 02, 03처럼 숫자가 늘어남."}, {"k": "E3", "n": 3, "l": "FROM/TO FLIGHT", "v": "PUS GMP KE1124/27AUG", "m": "비행 구간, 비행 편수, 비행 일자. 8월 27일 부산(PUS)→김포(GMP) KE1124편."}, {"k": "E4", "n": 4, "l": "A/C REG / VERSION", "v": "HL8273 / FOC12Y147", "m": "원문 제목은 '항공기 등록번호와 Seat Configuration'.\n항공기 등록번호 HL8273.\nVERSION(FOC12Y147): Weight and Balance 계산을 위해 Computer에 저장되어 있는 B737 항공기의 Data Base 식별 기호. 같은 기종이라도 좌석 배열 및 항공기 C.G 등이 다를 수 있으므로 식별 기호는 여러 개가 될 수 있음."}, {"k": "E5", "n": 5, "l": "CREW / DHC / TTL / DATE / TIME", "v": "2/4 · 2/0 · 4/4 · 27AUG19 · 1931", "m": "2/4: 임무 승무원 — 운항승무원 2명, 객실승무원 4명\n2/0: Deadheading 승무원 — 운항승무원 2명, 기타 승무원 자격(객실승무원 및 정비사 등) 0명\n4/4: 탑승 전체 승무원(Deadheading 포함) — 운항승무원 4명, 기타 승무원 자격 4명\n1931: 이 Load Sheet(EDNO 01) 생산 시각 8월 27일 19:31 UTC"}]}, {"f": "E", "t": "Load — 탑재량 (6)–(8)", "n": "", "r": [{"k": "E6", "n": 6, "l": "LOAD IN COMPARTMENT / WEIGHT / DISTRIBUTION", "v": "434 · 1/94 2/340 3/0 4/0", "m": "화물실에 실제로 실린 화물 및 승객 Baggage 총 중량 434 kg.\n분산 탑재 위치와 중량 — B737 계열: 1 = Forward Cargo Compartment 앞쪽, 2 = 뒤쪽, 3 = After Cargo Compartment 전방, 4 = 후방.", "d": [["FOM 5.11.3.3 화물 탑재 중량", "5-51", "Cargo Compartment 에 Hold 또는 구간별로 탑재된 화물 중량이다."]]}, {"k": "E7", "n": 7, "l": "PASSENGER/CABIN BAG", "v": "10728 · M077 F065 C06 INF00 TTL 148", "m": "10728: 승객과 승객이 Hand Carry하는 화물의 총 중량(kg).\nM077 F065 C06 INF00 TTL 148: 전체 148명 — 성인 남자 77, 성인 여자 65, 어린이 6, 유아 0 (유아는 만 2세 미만, 어린이는 만 12세 미만).\nPAX F0 C06 Y142 INF00 TTL 148: First 0, Prestige 6, Economy 142, 유아 0.\nPOB 156: Person on Board — 승무원과 승객을 모두 포함한 전체 탑승인원.\nSOC F0 C0 Y0: Seat Occupied Cargo — 객실에 화물이 탑재되어 사용된 좌석.\nBLKD F0 C0 Y0: Blocked Seat.", "d": [["FOM 5.11.3.4 탑승객 숫자와 이에 따른 중량", "5-51", "객실의 각 Zone 에 탑승한 탑승객 수와 그에 따른 중량이다."]]}, {"k": "E8", "n": 8, "l": "TOTAL TRAFFIC LOAD", "v": "11162", "m": "유상 탑재중량, 즉 요금을 받고 탑재한 화물 및 승객의 전체 중량. 승객(10,728 kg) + 화물 및 수하물(434 kg).", "d": [["FOM 5.11.3.5 Total Payload", "5-51", "승객과 화물의 중량을 합한 총 중량이다."]]}]}, {"f": "E", "t": "Weight — 중량 (9)–(14)", "n": "", "r": [{"k": "E9", "n": 9, "l": "DRY OPERATING WEIGHT", "v": "44821", "m": "Standard Operating Weight와 같음. 연료를 제외한 항공기 중량에 승무원, 승객 Service에 필요한 집기류 등의 무게를 더한 것.\n(원문 해설 제목에는 '186437'로 적혀 있음 — 샘플 44821과 불일치)", "d": [["FOM 5.11.3.1 SOW (Standard Operating Weight)", "5-51", "항공기의 표준 운항 중량으로써 Operating Empty Weight (OEW), Basic Operating Weight (BOW) 또는 Dry Operating Weight (DOW)라고도 한다. 항공기의 Basic Empty Weight 에 항공기 운항에 필요한 항목을 합한 중량으로써 같은 항공기라도 비행의 종류 및 비행 구간에 따라 다르다. 즉 SOW 는 어떤 항공기가 승객 및 화물과 연료만 탑재하면 실제 운항할 수 있는 상태의 중량이다."]]}, {"k": "E10", "n": 10, "l": "ZERO FUEL WEIGHT", "v": "ACTUAL 55983 · MAX 64092", "m": "Dry Operating Weight + Total Traffic Load.\nACTUAL 55983: 실제 Zero Fuel Weight / MAX 64092: 항공기 구조상 제한치인 Maximum Zero Fuel Weight.", "d": [["FOM 5.11.3.6 Zero Fuel Weight", "5-51", "연료를 탑재하지 않은 상태에서의 항공기 총 중량으로써 SOW 에 Total Payload 를 합한 것이다. 계산된 중량이 항공기 구조 상 Maximum Zero Fuel Weight 가 초과하지 않는지 확인해야 한다."]]}, {"k": "E11", "n": 11, "l": "TAKEOFF FUEL", "v": "5808", "m": "항공기에 탑재된 전체 연료량에서 Taxi Fuel을 뺀 것. 해 기종 Taxi Fuel은 앞의 연료 탑재를 참조."}, {"k": "E12", "n": 12, "l": "TAKEOFF WEIGHT", "v": "ACTUAL 61791 · MAX 81646 · L · ADJ 69401", "m": "실제 이륙중량 61,791 kg, 항공기 구조상 제한치 Max Takeoff Weight 81,646 kg.\nL ADJ: L은 Limit — AGTOW는 비행계획상의 Planned Takeoff Weight(69,401 kg)에 의해 제한된다는 것. 통상적으로 비행계획상 Planned Takeoff Weight가 Load Sheet상의 Max Takeoff Weight로 적용됨. ADJ는 Adjustment — 실제 중량 변경이 있는 경우 기록하는 란.", "d": [["FOM 5.11.3.12 Takeoff Weight", "5-52", "Taxi Weight 에서 Taxi Fuel 을 뺀 것이다. 항공기 구조 상 Maximum Takeoff Weight 를 초과해서는 안 된다."], ["FOM 5.11.3.15 AGTOW (Allowable Gross Takeoff Weight)", "5-52", "MTOW 가 설정되어 있다 하더라도 이륙 중량은 항로 조건에 따른 연료의 보급량 및 이/착륙 공항의 활주로 상태에 따라 제한을 받는다. 따라서 AGTOW 는 매 비행 시 마다 산출되어야 하며 다음의 4 가지 조건 중 어느 하나라도 초과해서는 안되는 제한사항이기 때문에 이들 중 가장 적은 것을 AGTOW 로 정한다.\n• MTOW\n• MLDW + Burn-off Fuel\n• MZFW + Takeoff Fuel\n• Runway Limited Takeoff Weight"]]}, {"k": "E13", "n": 13, "l": "TRIP FUEL", "v": "1905", "m": "비행하는 데 필요한 예상 Burn Off Fuel.", "d": [["FOM 5.6.4.2 Trip Fuel", "5-25", "출발공항 이륙부터 목적공항 착륙까지 비행 (Takeoff, Departure, Climb to Altitude, Cruise, Step Climbs, Descent and an Instrument Approach and Landing)에 필요한 연료량"], ["FOM 5.11.3.13 EST. Burn-off Fuel", "5-52", "목적지까지 비행하기 위해 필요한 연료로서 비행 계획서에 표시된 Trip Fuel 을 적용한다."]]}, {"k": "E14", "n": 14, "l": "LANDING WEIGHT", "v": "ACTUAL 59885 · MAX 67721", "m": "계산된 실제 착륙중량 59,885 kg, 항공기 구조상 제한치 Max Landing Weight 67,721 kg.\n(TOW 61791 − TRIP 1905 = 59886으로 샘플과 1 kg 차이)", "d": [["FOM 5.11.3.14 EST. Landing Weight", "5-52", "Takeoff Weight 에서 Burn-off Fuel 을 뺀 것이다."]]}]}, {"f": "E", "t": "C.G — Balance and Seating (15)–(16)", "n": "", "r": [{"k": "E15", "n": 15, "l": "BALANCE AND SEATING CONDITION", "v": "BI 44.8 · DOI 42.7 · DLI 38.7 · LIZFW 51.3 · LITOW 54.8 · MACZFW 22.6 · MACTOW 23.7", "m": "항공기 C.G 관련 사항.\nBI 44.8: Basic Index — 항공기 자체중량에 대한 C.G (Index Unit은 운항 교범 1-8 Weight and Balance 참조)\nDOI 42.7: Dry Operating Weight, 즉 SOW에 대한 Index Unit\nDLI 38.7: Dead Load Index — SOW에 화물 무게를 더한 중량의 Index Unit (승객 무게 제외)\nLIZFW 51.3: Loaded Index of Zero Fuel Weight — SOW + Total Traffic Load의 Index Unit\nLITOW 54.8: Loaded Index of Takeoff Weight — ZFW에 연료 무게를 더한 중량의 Index Unit\nMACZFW 22.6: Mean Aerodynamic Chord of ZFW — ZFW에 대한 C.G (%)\nMACTOW 23.7: Mean Aerodynamic Chord of TOW — 이륙중량에 대한 C.G (%)\nSTAB TO: 이륙 시 Set되어야 할 Stabilizer 위치. 운항승무원이 계산.", "d": [["FOM 5.11.3.17 Zero Fuel C.G.", "5-53", "SOW 및 SOW I.U. 에서부터 작업을 시작한다. 승객 및 화물의 각 Zone 에 대한 단위 중량 당 I.U.를 계산하고 I.U.와 ZFW 를 이용하여 Balance Grid 에서 Zero Fuel C.G.를 찾는다."], ["FOM 5.11.3.18 Takeoff C.G 및 Stabilizer Trim Setting", "5-53", "Takeoff C.G. 및 Landing C.G.를 산출하기 위해서는 Fuel 에 대한 Index 가 필요하다. Fuel Index 는 Manifest 에 작성되어 있으며 항공기 별로 상이하기 때문에 해당 항공기를 반드시 확인해야 한다. 계산 방법은 우선 Takeoff Fuel 을 계산하여 이에 맞는 Index Unit 를 Weight and Balance Manifest Sheets 에 표시된 Table 을 사용하여 산출한 다음 Zero Fuel I.U. 와 계산하여 Takeoff I.U.를 구한다. 계산된 Takeoff I.U. 와 Takeoff Weight 에 의해 Balance Grid 에서 Takeoff C.G.를 구한다. 산출된 C.G.와 Takeoff Weight 를 이용하여 Stabilizer Setting Table 에서 Stabilizer Trim 을 산출한다."]]}, {"k": "E16", "n": 16, "l": "Zone별 승객 수", "v": "A8.. B73..C69", "m": "A Zone 8명, B Zone 73명, C Zone 69명 탑승. Seat Row를 이용해서 Weight and Balance를 수행했음을 나타냄.\n(Zone 합계는 150명으로 PAX 148명과 다름 — 원문에 설명 없음)", "d": [["FOM 5.11.3.4 탑승객 숫자와 이에 따른 중량", "5-51", "객실의 각 Zone 에 탑승한 탑승객 수와 그에 따른 중량이다."]]}]}, {"f": "E", "t": "LMC · Load Message (17)–(25)", "n": "", "r": [{"k": "E17", "n": 17, "l": "LAST MINUTE CHANGES", "v": "DEST · SPEC · CL/CPT#-WEIGHT", "m": "Load Sheet 발행 이후의 변경 사항을 목적지, 종류, 탑재위치 및 중량별로 기록하는 곳."}, {"k": "E18", "n": 18, "l": "UNDER LOAD BEFORE LMC / LMC TOTAL", "v": "7610", "m": "모든 승객 및 화물을 탑재한 후 더 탑재할 수 있는 여분의 중량. 비행계획상 Planned Takeoff Weight − Actual Takeoff Weight (69401 − 61791 = 7610)."}, {"k": "E19", "n": 19, "l": "LOAD MESSAGE AND CAPTAINS INFORMATION BEFORE LMC", "v": "", "m": "항공기에 탑승한 승객 및 화물에 대한 정보 제공."}, {"k": "E20", "n": 20, "l": "TAXI FUEL / TAXI WGT / MAX", "v": "180 · 61971 · 81873", "m": "실제 이륙중량 61,791 kg + Taxi Fuel 180 kg = 실제 Taxi Weight 61,971 kg. Max 81873은 항공기 구조상 제한치.", "d": [["FOM 5.6.4.1 Taxi Fuel", "5-24", "Taxi Fuel 은 Push-back 시점부터 Takeoff 전까지 Engine 시동, APU 운용 및 지상활주에 소모되는 연료를 말한다.\n목적공항에 도착 후 Taxi-in Fuel 은 별도로 고려하지 않고 Reserve Fuel 로 충당한다."], ["FOM 5.11.3.10 Taxi Weight", "5-52", "Zero Fuel Weight 에 Total Fuel 을 더한 것이다. 계산된 수치가 항공기 구조 상 Maximum Taxi Weight 가 초과하지 않는지 확인해야 한다."]]}, {"k": "E21", "n": 21, "l": "-GMP 하기 정보", "v": ".77/65/6/0. T434. 1/94. 2/340. 3/0. 4/0", "m": "GMP에서 하기하는 승객 숫자 및 화물의 위치와 중량. 한 구간 이상 운항하는 비행은 목적지별로 세부 사항이 표시됨."}, {"k": "E22", "n": 22, "l": "PAD", "v": "PAD/0/0/0", "m": "Passenger Available for Disembarking. 승객이 Overbooking되었을 경우 하기시킬 수 있는, 즉 Free Ticket 소유자 수를 좌석별로 표시."}, {"k": "E23", "n": 23, "l": "DHC", "v": "DHC/0/2/0", "m": "Deadheading으로 탑승한 승무원. Class별 탑승자 수."}, {"k": "E24", "n": 24, "l": "XCR", "v": "XCR/0/0/0", "m": "Duty Crew의 Rest를 위해 점유된 좌석. Class별 탑승자 수."}, {"k": "E25", "n": 25, "l": "SI", "v": "BW 44094 BI 44.8", "m": "Supplementary Information — 추가 정보."}]}, {"f": "E", "t": "서명 · LBS 환산 · 하기 화물 (26)–(28)", "n": "", "r": [{"k": "E26", "n": 26, "l": "PL TEXT ADDITION / 서명란", "v": "CHKD BY · SIGNED CAPT DATE TIME", "m": "작성자 및 전달자의 서명(전자서명 포함)과 Plain Language로서 전달사항이 있을 때 기재. 운항승무원이 서명, 성명, 날짜 및 시간을 기입하는 란."}, {"k": "E27", "n": 27, "l": "LBS 환산 자료", "v": "ACTUAL PAY LOAD 24286 · SOW 98812 · ZFW 123420 · TOW 136224 · LAW 132022 · TOF 12804 · TIF 4200 · UNDER LOAD 16777 (LBS)", "m": "대부분의 항공기에서 중량 단위를 LBS로 사용하기 때문에 이해를 돕기 위해 관련 자료를 LBS로 표시하여 제공.\n(ACTUAL PAY LOAD 24286은 ZFW 123420 − SOW 98812 = 24608과 다름. 다른 LBS 값은 kg 값 × 2.2046과 일치)"}, {"k": "E28", "n": 28, "l": "GMP 하기 화물", "v": "FRE 75 · POS 0 · BAG 38/359 · TRA 0", "m": "GMP에서 하기할 화물 정보.\nFRE 75: Freight 75 kg — Cargo Bill에 기재된 중량이 아니라 실제로 측정한 무게\nPOS 0: Postage — 우편 행랑이 있는 경우 무게\nBAG 38/359: 승객 Bag 38개, 전체 무게 359 kg\nTRA 0: Transit 화물 (이 경우 없음)"}]}, {"f": "A", "t": "Header (1)–(7)", "n": "", "r": [{"k": "A1", "n": 1, "l": "WNB", "v": "WNB", "m": "Weight and Balance Data.", "d": [["FOM 5.11.1 일반", "5-50", "회사의 모든 비행은 Weight and Balance 담당자가 해당 비행에 대하여 Weight and Balance Data 를 작성해야 하며 Weight and Balance Data 는 항공기가 출발하기 전에 운항승무원에게 문서 (전자문서 포함) 또는 ACARS 등 가용한 통신수단을 활용하여 제공되어야 한다.\nNote: Weight and Balance Data 는 Computer 로 계산되는 DCS (Departure Control System) Load Sheet, ACARS Load Sheet Form 혹은 수작업으로 계산하는 Weight and Balance Manifest 를 말한다."]]}, {"k": "A2", "n": 2, "l": "AN", "v": "HL7566", "m": "Aircraft No. HL7566."}, {"k": "A3", "n": 3, "l": "REV", "v": "REV01", "m": "Revision No. 처음 발행된 Load Sheet. 수정사항이 있어 다시 발행되면 02, 03처럼 숫자가 늘어남."}, {"k": "A4", "n": 4, "l": "Flight No.", "v": "KE1615", "m": "Flight No."}, {"k": "A5", "n": 5, "l": "생성 시각", "v": "0819Z", "m": "Load Sheet 생성 일시 — 08:19 UTC."}, {"k": "A6", "n": 6, "l": "Station", "v": "GMP/USN", "m": "Departure/Arrival Station."}, {"k": "A7", "n": 7, "l": "ALL WEIGHT IN LBS", "v": "(HL7566)", "m": "모든 중량 단위는 Pound(LBS)."}]}, {"f": "A", "t": "Crew · Load (8)–(13)", "n": "", "r": [{"k": "A8", "n": 8, "l": "CREW", "v": "2/4", "m": "임무 승무원 — 운항승무원 2명, 객실승무원 4명."}, {"k": "A9", "n": 9, "l": "DHC", "v": "0/3", "m": "Deadheading 승무원 — 운항승무원 0명, 기타 승무원 자격(객실승무원 및 정비사 등) 3명."}, {"k": "A10", "n": 10, "l": "TTL", "v": "2/7", "m": "탑승 전체 승무원(Deadheading 포함) — 운항승무원 2명, 기타 승무원 자격 7명."}, {"k": "A11", "n": 11, "l": "CGO", "v": "597", "m": "항공기에 탑재된 Dead Load(Checked Baggage, Equipment In Compartment, Cargo)의 총중량.", "d": [["FOM 5.11.3.3 화물 탑재 중량", "5-51", "Cargo Compartment 에 Hold 또는 구간별로 탑재된 화물 중량이다."]]}, {"k": "A12", "n": 12, "l": "PAX", "v": "F0 C06 Y82 INF02 TTL90", "m": "전체 승객 90명 — First 0, Prestige 6, Economy 82, 유아 2."}, {"k": "A13", "n": 13, "l": "POB", "v": "99", "m": "Person on Board — 승무원과 승객을 모두 포함한 전체 탑승인원."}]}, {"f": "A", "t": "Weight · Index (14)–(24)", "n": "", "r": [{"k": "A14", "n": 14, "l": "BW", "v": "88642", "m": "BEW(Basic Empty Weight)와 고정 탑재되는 FAK 중량, Manual 등 탑재 도서의 총중량."}, {"k": "A15", "n": 15, "l": "BI", "v": "40.9", "m": "Basic Index — BW(Basic Weight)에 대한 I.U 값."}, {"k": "A16", "n": 16, "l": "SOW", "v": "90183", "m": "SOW (Standard Operating Weight).", "d": [["FOM 5.11.3.1 SOW (Standard Operating Weight)", "5-51", "항공기의 표준 운항 중량으로써 Operating Empty Weight (OEW), Basic Operating Weight (BOW) 또는 Dry Operating Weight (DOW)라고도 한다. 항공기의 Basic Empty Weight 에 항공기 운항에 필요한 항목을 합한 중량으로써 같은 항공기라도 비행의 종류 및 비행 구간에 따라 다르다. 즉 SOW 는 어떤 항공기가 승객 및 화물과 연료만 탑재하면 실제 운항할 수 있는 상태의 중량이다."]]}, {"k": "A17", "n": 17, "l": "DOI", "v": "39.2", "m": "DOI(Dry Operating Index) 39.2 — SOW에 대한 I.U와 같은 의미."}, {"k": "A18", "n": 18, "l": "ZFW", "v": "103779", "m": "Zero Fuel Weight.", "d": [["FOM 5.11.3.6 Zero Fuel Weight", "5-51", "연료를 탑재하지 않은 상태에서의 항공기 총 중량으로써 SOW 에 Total Payload 를 합한 것이다. 계산된 중량이 항공기 구조 상 Maximum Zero Fuel Weight 가 초과하지 않는지 확인해야 한다."]]}, {"k": "A19", "n": 19, "l": "TOW", "v": "12282", "m": "계산된 실제 이륙중량 — Taxi Weight에서 Taxi Fuel을 제외한 중량.\n(샘플에는 '12282', 원문 해설에는 '122282'. ZFW 103779 + TOF 18503 = 122282이므로 해설 쪽이 수치와 맞음)", "d": [["FOM 5.11.3.12 Takeoff Weight", "5-52", "Taxi Weight 에서 Taxi Fuel 을 뺀 것이다. 항공기 구조 상 Maximum Takeoff Weight 를 초과해서는 안 된다."]]}, {"k": "A20", "n": 20, "l": "LAW", "v": "117483", "m": "계산된 실제 착륙중량 — Takeoff Weight에서 Trip Fuel을 제외한 중량.", "d": [["FOM 5.11.3.14 EST. Landing Weight", "5-52", "Takeoff Weight 에서 Burn-off Fuel 을 뺀 것이다."]]}, {"k": "A21", "n": 21, "l": "TOF", "v": "18503", "m": "항공기에 탑재된 전체 연료량에서 Taxi Fuel을 제외한 중량."}, {"k": "A22", "n": 22, "l": "TIF", "v": "4799", "m": "비행하는 데 필요한 예상 Burn Off Fuel 중량.", "d": [["FOM 5.6.4.2 Trip Fuel", "5-25", "출발공항 이륙부터 목적공항 착륙까지 비행 (Takeoff, Departure, Climb to Altitude, Cruise, Step Climbs, Descent and an Instrument Approach and Landing)에 필요한 연료량"], ["FOM 5.11.3.13 EST. Burn-off Fuel", "5-52", "목적지까지 비행하기 위해 필요한 연료로서 비행 계획서에 표시된 Trip Fuel 을 적용한다."]]}, {"k": "A23", "n": 23, "l": "MACZFW", "v": "MACFZW 15.5", "m": "Mean Aerodynamic Chord of Zero Fuel Weight — ZFW에 대한 C.G (%).\n(샘플 표기는 'MACFZW', 원문 해설은 'MACZFW')", "d": [["FOM 5.11.3.17 Zero Fuel C.G.", "5-53", "SOW 및 SOW I.U. 에서부터 작업을 시작한다. 승객 및 화물의 각 Zone 에 대한 단위 중량 당 I.U.를 계산하고 I.U.와 ZFW 를 이용하여 Balance Grid 에서 Zero Fuel C.G.를 찾는다."]]}, {"k": "A24", "n": 24, "l": "MACTOW", "v": "19.6", "m": "Mean Aerodynamic Chord of Take Off Weight — TOW에 대한 C.G (%).", "d": [["FOM 5.11.3.18 Takeoff C.G 및 Stabilizer Trim Setting", "5-53", "Takeoff C.G. 및 Landing C.G.를 산출하기 위해서는 Fuel 에 대한 Index 가 필요하다. Fuel Index 는 Manifest 에 작성되어 있으며 항공기 별로 상이하기 때문에 해당 항공기를 반드시 확인해야 한다. 계산 방법은 우선 Takeoff Fuel 을 계산하여 이에 맞는 Index Unit 를 Weight and Balance Manifest Sheets 에 표시된 Table 을 사용하여 산출한 다음 Zero Fuel I.U. 와 계산하여 Takeoff I.U.를 구한다. 계산된 Takeoff I.U. 와 Takeoff Weight 에 의해 Balance Grid 에서 Takeoff C.G.를 구한다. 산출된 C.G.와 Takeoff Weight 를 이용하여 Stabilizer Setting Table 에서 Stabilizer Trim 을 산출한다."]]}]}, {"f": "A", "t": "Fuel · 기타 (25)–(30)", "n": "", "r": [{"k": "A25", "n": 25, "l": "WING FUEL", "v": "18503", "m": "총 연료 탑재중량에서 Tail Tank Fuel 및 Taxi Fuel을 제외한 중량."}, {"k": "A26", "n": 26, "l": "TAIL FUEL", "v": "0", "m": "Tail Tank 연료 탑재 중량."}, {"k": "A27", "n": 27, "l": "TTL FUEL", "v": "18900", "m": "총 연료 탑재 중량.", "d": [["FOM 5.11.3.9 Total Fuel", "5-52", "항공기에 탑재된 전체 연료량이다. 전체 연료량은 Takeoff Fuel 에 Taxi Fuel 을 더한 것이다. 연료 탑재량은 보통 Tank 별로 하지 않고 총량만을 기록한다."]]}, {"k": "A28", "n": 28, "l": "TAXI FUEL", "v": "397", "m": "Taxi Fuel.", "d": [["FOM 5.6.4.1 Taxi Fuel", "5-24", "Taxi Fuel 은 Push-back 시점부터 Takeoff 전까지 Engine 시동, APU 운용 및 지상활주에 소모되는 연료를 말한다.\n목적공항에 도착 후 Taxi-in Fuel 은 별도로 고려하지 않고 Reserve Fuel 로 충당한다."]]}, {"k": "A29", "n": 29, "l": "ACTUAL PAYLOAD", "v": "13595", "m": "실제로 탑재된 총 승객 및 화물의 중량.\n(ZFW 103779 − SOW 90183 = 13596으로 1 LBS 차이)", "d": [["FOM 5.11.3.5 Total Payload", "5-51", "승객과 화물의 중량을 합한 총 중량이다."]]}, {"k": "A30", "n": 30, "l": "INFO CHKED BY", "v": "", "m": "Load Sheet 작성자."}]}];
+const R=[];B.forEach((b,i)=>b.r.forEach(r=>R.push({...r,b:i,f:b.f})));
+const byK=new Map(R.map(r=>[r.k,r]));
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur=null,blk=-1,form='E';
+function chips(){$('#chips').innerHTML=['<button class="chip" data-b="-1" aria-pressed="'+(blk<0)+'">전체</button>'].concat(B.map((b,i)=>b.f===form?`<button class="chip" data-b="${i}" aria-pressed="${blk===i}">${e(b.t.split(' (')[0])}</button>`:'')).join('')}
+function list(){
+  const q=$('#q').value.trim().toLowerCase().replace(/[()]/g,'');
+  const ok=r=>r.f===form&&(blk<0||r.b===blk)&&(!q||String(r.n)===q||(r.l+' '+r.v+' '+r.m+' '+(r.d||[]).map(x=>x[0]+' '+x[2]).join(' ')).toLowerCase().includes(q));
+  const vis=new Set(R.filter(ok).map(r=>r.k));
+  $('#list').innerHTML=B.map(b=>{if(b.f!==form)return'';const rs=b.r.filter(r=>vis.has(r.k));if(!rs.length)return'';return`<h3>${e(b.t)}</h3>`+rs.map(r=>`<button class="row${r.k===cur?' on':''}" data-k="${r.k}"><b>(${r.n})</b><span>${e(r.l)}${r.d?'<i class="tg">정의</i>':''}<small>${e(r.m)}</small></span></button>`).join('')}).join('')||'<p style="padding:16px;color:var(--mute)">검색 결과 없음</p>';
+  $$('.mk').forEach(m=>m.classList.toggle('dim',m.dataset.k[0]===form&&!vis.has(m.dataset.k)));
+}
+function setForm(f){if(f===form)return;form=f;blk=-1;$$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.f===f));$('#oE').hidden=f!=='E';$('#oA').hidden=f!=='A';chips();list()}
+function pick(k,from){
+  const r=byK.get(k);if(!r)return;if(r.f!==form)setForm(r.f);cur=k;
+  $('#det').innerHTML=`<button class="x" id="cx" aria-label="닫기">×</button><div class="no">${r.f==='E'?'EDP':'ACARS'} (${r.n})</div><h2>${e(r.l)}</h2>${r.v?`<p class="v">${e(r.v)}</p>`:''}<div class="lab">S5.4 해설</div><p class="m">${e(r.m)}</p>${r.d?`<div class="lab">FOM 정의</div>`+r.d.map(x=>`<div class="df"><div class="dt"><b>${e(x[0])}</b><span>원문 ${e(x[1])}쪽</span></div><p>${e(x[2])}</p></div>`).join(''):`<p class="nd">FOM에 이 항목의 별도 정의 없음</p>`}<div class="bk">${e(B[r.b].t)}</div><div class="nav"><button id="pv">◀ 이전</button><button id="nx">다음 ▶</button></div>`;
+  $$('.mk').forEach(m=>m.classList.toggle('on',m.dataset.k===cur));
+  $$('.row').forEach(m=>m.classList.toggle('on',m.dataset.k===cur));
+  const FR=R.filter(x=>x.f===r.f),i=FR.indexOf(r);
+  $('#pv').onclick=()=>FR[i-1]&&pick(FR[i-1].k,'nav');
+  $('#nx').onclick=()=>FR[i+1]&&pick(FR[i+1].k,'nav');
+  if(from!=='ofp'){const m=$(`.mk[data-k="${cur}"]`),o=$('#o'+r.f);if(m){o.scrollTop=m.offsetTop-o.clientHeight/2;o.scrollLeft=m.offsetLeft-o.clientWidth/2}}
+  if(from!=='list'){const w=$(`.row[data-k="${cur}"]`),l=$('#list');if(w&&l.scrollHeight>l.clientHeight+2)l.scrollTop=w.offsetTop-l.clientHeight/3}
+  const mob=matchMedia('(max-width:900px)').matches&&from!=='init';$('#det').classList.toggle('sheet',mob);document.body.classList.toggle('has-sheet',mob);
+  $('#cx').onclick=()=>{$('#det').classList.remove('sheet');document.body.classList.remove('has-sheet')};
+  try{localStorage.setItem('ls-k',cur)}catch(_){}
+}
+$$('.ofp').forEach(o=>o.addEventListener('click',ev=>{const m=ev.target.closest('.mk');if(m)pick(m.dataset.k,'ofp')}));
+$('#list').addEventListener('click',ev=>{const m=ev.target.closest('.row');if(m)pick(m.dataset.k,'list')});
+$('#chips').addEventListener('click',ev=>{const c=ev.target.closest('.chip');if(!c)return;blk=+c.dataset.b;chips();list();if(blk>=0)pick(B[blk].r[0].k,'chip')});
+$$('.tab').forEach(t=>t.addEventListener('click',()=>setForm(t.dataset.f)));
+$('#q').addEventListener('input',()=>{list();const q=$('#q').value.trim().replace(/[()]/g,'');if(byK.has(form+q))pick(form+q,'search')});
+addEventListener('keydown',ev=>{if(ev.target.id==='q'||!cur)return;const FR=R.filter(x=>x.f===form),i=FR.findIndex(r=>r.k===cur);if(ev.key==='ArrowRight'&&FR[i+1])pick(FR[i+1].k,'nav');if(ev.key==='ArrowLeft'&&FR[i-1])pick(FR[i-1].k,'nav')});
+chips();list();
+let s=null;try{s=localStorage.getItem('ls-k')}catch(_){}
+if(s&&byK.has(s))pick(s,'init');
+}
+</script>
+</body></html>
