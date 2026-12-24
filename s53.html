@@ -12,6 +12,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grote
 button,input{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 header .home{margin:0 0 6px;font-size:14px}header .home a{color:var(--sky);text-decoration:none}
+#ver{margin:0 0 4px;font:600 12.5px/1.4 ui-monospace,Menlo,monospace;color:var(--pink)}
 </style></head><body>
 <style>
 header{max-width:1400px;margin:0 auto;padding:20px 16px 8px}
@@ -25,7 +26,7 @@ header p{margin:0;color:var(--mute);font-size:15px}
 .chip{flex:none;min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:14px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--sky);color:#0a2540;border-color:var(--sky);font-weight:600}
 </style>
-<header><h1>S5.3 Operational Flight Plan 해설</h1><p>샘플 OFP(B777-200, KAL032 KDFW→RKSI)의 번호를 누르면 해설이 뜹니다. 「정의」 표시가 있는 항목은 FOM 본문 정의를 함께 보여 줍니다. 상단 연료·중량은 100 LBS, ETP Data와 교체공항 FUEL은 LBS 단위 · KE FOM Rev.40 S5-3~S5-23</p></header>
+<header><h1>S5.3 Operational Flight Plan 해설</h1><p id="ver">v1.4 · 2026.12.24 · KE FOM Rev.40</p><p>샘플 OFP(B777-200, KAL032 KDFW→RKSI)의 번호를 누르면 해설이 뜹니다. 「정의」 표시가 있는 항목은 FOM 본문 정의를 함께 보여 줍니다. 상단 연료·중량은 100 LBS, ETP Data와 교체공항 FUEL은 LBS 단위 · KE FOM Rev.40 S5-3~S5-23</p></header>
 <div class="bar"><div><input id="q" type="search" placeholder="번호 또는 항목 검색 (예: 52, AGTOW, CFR)" autocomplete="off"><div class="chips" id="chips"></div></div></div>
 <style>
 main{max-width:1400px;margin:0 auto;padding:12px 16px 40px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}

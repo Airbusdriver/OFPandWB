@@ -12,15 +12,16 @@ nav{display:flex;align-items:center;gap:10px;padding:8px 12px;padding-top:max(8p
 .tab{min-height:44px;padding:8px 16px;border:0;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}
 .tab[aria-selected=true]{background:var(--sky);color:#0a2540}
 .tab:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
-#st{margin-left:auto;font-size:12.5px;color:var(--mute)}
+#ver{margin-left:auto;font:600 12.5px ui-monospace,Menlo,monospace;color:#ff5c8a}
+#st{margin-left:10px;font-size:12.5px;color:var(--mute)}
 iframe{flex:1;width:100%;border:0;display:block}
 iframe[hidden]{display:none}
-@media(max-width:480px){.tab{padding:8px 10px;font-size:14px}#st{display:none}}
+@media(max-width:480px){.tab{padding:8px 10px;font-size:14px}#st{display:none}#ver{font-size:11px}}
 </style></head><body>
 <nav><div class="tabs" role="tablist">
 <button class="tab" role="tab" data-t="s53" aria-selected="true">S5.3 OFP</button>
 <button class="tab" role="tab" data-t="s54" aria-selected="false">S5.4 Load Sheet</button>
-</div><span id="st"></span></nav>
+</div><span id="ver">v5 · 2026.12.24</span><span id="st"></span></nav>
 <iframe id="s53" title="S5.3 Operational Flight Plan 해설" src="s53.html"></iframe>
 <iframe id="s54" title="S5.4 Load Sheet 해설" data-src="s54.html" hidden></iframe>
 <script>

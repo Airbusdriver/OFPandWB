@@ -12,6 +12,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grote
 button,input{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 header .home{margin:0 0 6px;font-size:14px}header .home a{color:var(--sky);text-decoration:none}
+#ver{margin:0 0 4px;font:600 12.5px/1.4 ui-monospace,Menlo,monospace;color:var(--pink)}
 </style></head><body>
 <style>
 header{max-width:1400px;margin:0 auto;padding:20px 16px 8px}
@@ -28,7 +29,7 @@ header p{margin:0;color:var(--mute);font-size:15px}
 .chip{flex:none;min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:14px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--sky);color:#0a2540;border-color:var(--sky);font-weight:600}
 </style>
-<header><h1>S5.4 Load Sheet 해설</h1><p>EDP Load Sheet(kg)와 ACARS Load Sheet(LBS) 샘플의 번호를 누르면 해설과 FOM 정의가 뜹니다. 「정의」 표시 항목은 FOM 본문 정의 포함 · KE FOM Rev.40 S5-36~S5-42</p></header>
+<header><h1>S5.4 Load Sheet 해설</h1><p id="ver">v1.1 · 2026.12.23 · KE FOM Rev.40</p><p>EDP Load Sheet(kg)와 ACARS Load Sheet(LBS) 샘플의 번호를 누르면 해설과 FOM 정의가 뜹니다. 「정의」 표시 항목은 FOM 본문 정의 포함 · KE FOM Rev.40 S5-36~S5-42</p></header>
 <div class="bar"><div><div class="tabs" role="tablist"><button class="tab" role="tab" data-f="E" aria-selected="true">EDP Load Sheet</button><button class="tab" role="tab" data-f="A" aria-selected="false">ACARS Load Sheet</button></div><input id="q" type="search" placeholder="번호 또는 항목 검색 (예: 12, DOI, UNDER LOAD)" autocomplete="off"><div class="chips" id="chips"></div></div></div>
 <style>
 main{max-width:1400px;margin:0 auto;padding:12px 16px 40px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
